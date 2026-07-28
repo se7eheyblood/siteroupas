@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URB4N-STYL3.exe // CYBER TRIBAL METALCORE CLOTHING</title>
+  
+  <!-- Fontes Google: Orbitron & Syne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Syne:wght@500;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Estilos da Aplicação -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Script Principal com Firebase em Módulo -->
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+  <!-- ================= EFEITO GLITCH DE TRANSIÇÃO ================= -->
+  <div id="glitch-overlay" class="glitch-overlay"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="cyber-header">
+    <div class="logo">
+      <a href="#home" class="nav-link logo-brand">
+        <i class="fa-solid fa-skull-crossbones cyber-skull-icon"></i>
+        <span class="glitch-loop-title" data-text="URB4N-STYL3.exe">URB4N-STYL3.exe</span>
+      </a>
+    </div>
+    <nav class="nav-menu">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#social" class="nav-link">Social</a>
+      <a href="#esportiva" class="nav-link">Esportiva</a>
+      <a href="#calcados" class="nav-link">Calçados</a>
+      <a href="#profile" class="nav-link" id="nav-profile-link"><i class="fa-solid fa-user"></i> Perfil</a>
+      <a href="#cart" class="nav-link cart-btn">
+        Carrinho [<span id="cart-count">0</span>]
+      </a>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT (SPA ROUTER) ================= -->
+  <main id="app-content">
+
+    <!-- HOME SECTION -->
+    <section id="view-home" class="page-view active">
+      <div class="hero-banner">
+        <h1 class="glitch-title" data-text="CYBER TRIBAL REVOLUTION">CYBER TRIBAL REVOLUTION</h1>
+        <p class="hero-sub">Coleção Metalcore 2026 / Forjada no Caos Urbano</p>
+      </div>
+
+      <!-- BANNER SLIDER -->
+      <div class="carousel-container" id="carousel-container">
+        <div class="carousel-slide fade active">
+          <img src="./img/calcado10.webp" alt="Cyberpunk Fashion" onerror="this.src='./img/1.png'">
+          <div class="carousel-caption">ESTILO ALTERNATIVO & // HEAVY STREETWEAR</div>
+        </div>
+        <div class="carousel-slide fade">
+          <img src="./img/esportiva1.jpg" alt="Cyberpunk Fashion" onerror="this.src='./img/2.png'">
+          <div class="carousel-caption">MODA TECH & // TRIBAL GRAPHICS</div>
+        </div>
+        <div class="carousel-slide fade">
+          <img src="./img/social3.avif" alt="Cyberpunk Fashion" onerror="this.src='./img/3.png'">
+          <div class="carousel-caption">FOOTWEAR // METALCORE AESTHETIC</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY SECTIONS -->
+    <section id="view-social" class="page-view">
+      <h2 class="section-title">// CATEGORIA: SOCIAL ALTERNATIVO</h2>
+      <div class="products-grid" id="grid-social"></div>
+    </section>
+
+    <section id="view-esportiva" class="page-view">
+      <h2 class="section-title">// CATEGORIA: ESPORTIVA / CYBERWEAR</h2>
+      <div class="products-grid" id="grid-esportiva"></div>
+    </section>
+
+    <section id="view-calcados" class="page-view">
+      <h2 class="section-title">// CATEGORIA: CALÇADOS METALCORE</h2>
+      <div class="products-grid" id="grid-calcados"></div>
+    </section>
+
+    <!-- CARRINHO DE COMPRAS & CHECKOUT -->
+    <section id="view-cart" class="page-view">
+      <h2 class="section-title">// SEU CARRINHO DE COMPRAS</h2>
+      
+      <div class="cart-layout">
+        <div class="cart-items-list" id="cart-items">
+          <!-- Itens injetados via JS -->
+        </div>
+
+        <div class="cart-summary">
+          <h3>RESUMO DO PEDIDO</h3>
+          <div class="currency-rate" id="currency-info">
+            Cotação Atual: 1 USD = R$ <span id="usd-rate">--.--</span>
+          </div>
+          <div class="price-row">
+            <span>Total em Dólar:</span>
+            <strong id="total-usd">$ 0.00</strong>
+          </div>
+          <div class="price-row highlight">
+            <span>Total em Real (BRL):</span>
+            <strong id="total-brl">R$ 0,00</strong>
+          </div>
+
+          <form id="checkout-form" class="checkout-form">
+            <h4>DADOS PARA COMPROVANTE</h4>
+            <input type="text" id="client-name" placeholder="Nome Completo" required>
+            <input type="email" id="client-email" placeholder="Seu E-mail (Notificação)" required>
+            <button type="submit" class="cyber-btn" id="btn-finish">FINALIZAR COMPRA</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFIL / LOGIN / INSCREVA-SE -->
+    <section id="view-profile" class="page-view">
+      <h2 class="section-title">// PAINEL DE ACESSO CYBER-IDENTITY</h2>
+
+      <!-- BOX DE AUTENTICAÇÃO (LOGIN / REGISTRO) -->
+      <div id="auth-box" class="auth-container">
+        <div class="auth-tabs">
+          <button id="tab-login-btn" class="auth-tab-btn active">ENTRAR</button>
+          <button id="tab-register-btn" class="auth-tab-btn">INSCREVA-SE</button>
+        </div>
+
+        <!-- FORMULARIO DE LOGIN -->
+        <form id="form-login" class="auth-form active">
+          <h3>LOGIN DE ACESSO</h3>
+          <p class="auth-sub">Digite suas credenciais registradas no banco de dados.</p>
+          <input type="email" id="login-email" placeholder="Endereço de E-mail" required>
+          <input type="password" id="login-password" placeholder="Sua Senha" required>
+          <button type="submit" class="cyber-btn">ENTRAR NA CONTA</button>
+        </form>
+
+        <!-- FORMULARIO DE REGISTRO / INSCREVA-SE -->
+        <form id="form-register" class="auth-form">
+          <h3>CRIAR NOVA CONTA // INSCREVA-SE</h3>
+          <p class="auth-sub">Não tem perfil no banco de dados? Cadastre-se abaixo.</p>
+          <input type="text" id="reg-name" placeholder="Nome Completo" required>
+          <input type="email" id="reg-email" placeholder="Endereço de E-mail" required>
+          <input type="password" id="reg-password" placeholder="Crie uma Senha (mín. 6 caracteres)" required minlength="6">
+          <button type="submit" class="cyber-btn">CRIAR MEU PERFIL</button>
+        </form>
+      </div>
+
+      <!-- PAINEL DO USUÁRIO LOGADO -->
+      <div id="user-profile-box" class="profile-card" style="display: none;">
+        <div class="profile-avatar">
+          <i class="fa-solid fa-user-ninja"></i>
+        </div>
+        <h3 id="user-display-name">Carregando...</h3>
+        <p class="user-status"><i class="fa-solid fa-database"></i> PERFIL VERIFICADO NO BANCO DE DADOS</p>
+        <p><strong>E-mail:</strong> <span id="user-display-email"></span></p>
+
+        <button id="btn-logout" class="cyber-btn logout-btn">SAIR DA CONTA (LOGOUT)</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL EXIT INTENT ================= -->
+  <div id="exit-modal" class="modal-overlay">
+    <div class="modal-content">
+      <span class="modal-close" id="close-modal">&times;</span>
+      <h2 class="glitch-text">ESPERE! NÃO VÁ EMBORA!</h2>
+      <p>Use o cupom <span class="highlight-code">METAL10</span> para obter 10% OFF em toda a loja Cyber/Tribal.</p>
+      <button class="cyber-btn" id="claim-coupon">GARANTIR DESCONTO</button>
+    </div>
+  </div>
+
+  <!-- ================= CHATBOT WIDGET ================= -->
+  <div class="chatbot-wrapper">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">
+        <span>CYBER-BOT // ASSISTANT</span>
+        <button id="chat-close-btn">&times;</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="bot-msg">Olá, humano. Precisa de ajuda com tamanhos ou coleções Metalcore?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Digite aqui...">
+        <button id="chat-send">></button>
+      </div>
+    </div>
+    <button class="chat-trigger" id="chat-trigger">💬 CYBER-BOT</button>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="cyber-footer">
+    <div class="social-links">
+      <a href="#" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+      <a href="#" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      <a href="#" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+    </div>
+    <div class="copyright">
+      Desenvolvido por <strong>UrbanStyle Dev</strong> - Todos os direitos reservados. © 2026.
+    </div>
+  </footer>
+
+</body>
+</html>

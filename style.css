@@ -1,0 +1,710 @@
+/* ==========================================================================
+   ESTILO CYBER TRIBAL / METALCORE - URBANSTYLE
+   ========================================================================== */
+
+:root {
+  --bg-color: #08080c;
+  --panel-bg: #101018;
+  --accent-green: #00ff66;
+  --accent-purple: #9d00ff;
+  --text-main: #e0e0e0;
+  --text-muted: #888899;
+  --border-neon: #00ff6644;
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Syne', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   EFEITO GLITCH DE TRANSIÇÃO EM TELA CHEIA
+   ========================================================================== */
+.glitch-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.glitch-overlay.active {
+  opacity: 1;
+  animation: glitchFlash 0.35s steps(3, start) forwards;
+}
+
+@keyframes glitchFlash {
+  0% {
+    background: rgba(0, 255, 102, 0.2);
+    box-shadow: inset 0 0 50px #9d00ff;
+    clip-path: inset(10% 0 30% 0);
+  }
+  30% {
+    background: rgba(157, 0, 255, 0.4);
+    clip-path: inset(40% 0 10% 0);
+  }
+  60% {
+    background: rgba(0, 255, 102, 0.3);
+    clip-path: inset(20% 0 60% 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ==========================================================================
+   HEADER & LOGO MAELSTROM URB4N-STYL3.exe (GLITCH LOOP 3S)
+   ========================================================================== */
+.cyber-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background: rgba(16, 16, 24, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--accent-purple);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+/* Ícone de Caveira Cibernética */
+.cyber-skull-icon {
+  color: var(--accent-green);
+  font-size: 1.6rem;
+  filter: drop-shadow(0 0 8px var(--accent-green));
+  animation: skullPulse 1.5s infinite alternate;
+}
+
+@keyframes skullPulse {
+  0% {
+    transform: scale(1);
+    color: var(--accent-green);
+    filter: drop-shadow(0 0 5px var(--accent-green));
+  }
+  100% {
+    transform: scale(1.1) rotate(-3deg);
+    color: #ff0055;
+    filter: drop-shadow(0 0 12px #ff0055);
+  }
+}
+
+/* Título com Varredura de Cor da Esquerda para a Direita (Loop de 3 Segundos) */
+.glitch-loop-title {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    90deg, 
+    var(--accent-green) 0%, 
+    #ff0055 25%, 
+    var(--accent-purple) 50%, 
+    #00ffff 75%, 
+    var(--accent-green) 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: colorSweep 3s linear infinite;
+}
+
+@keyframes colorSweep {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* Efeito de Glitch cromático por cima do título */
+.glitch-loop-title::before,
+.glitch-loop-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.glitch-loop-title::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff0055;
+  clip-path: inset(24% 0 56% 0);
+  animation: glitchSweep1 3s linear infinite;
+}
+
+.glitch-loop-title::after {
+  left: -2px;
+  text-shadow: 2px 0 #00ffff;
+  clip-path: inset(65% 0 10% 0);
+  animation: glitchSweep2 3s linear infinite;
+}
+
+@keyframes glitchSweep1 {
+  0%, 100% { clip-path: inset(10% 0 80% 0); transform: translate(0); }
+  20% { clip-path: inset(70% 0 10% 0); transform: translate(-2px, 1px); }
+  40% { clip-path: inset(30% 0 50% 0); transform: translate(2px, -1px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(-1px, 2px); }
+  80% { clip-path: inset(15% 0 65% 0); transform: translate(1px, -2px); }
+}
+
+@keyframes glitchSweep2 {
+  0%, 100% { clip-path: inset(60% 0 20% 0); transform: translate(0); }
+  25% { clip-path: inset(15% 0 70% 0); transform: translate(2px, -1px); }
+  50% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 1px); }
+  75% { clip-path: inset(5% 0 85% 0); transform: translate(1px, 2px); }
+}
+
+.nav-menu a {
+  color: var(--text-main);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+  color: var(--accent-green);
+  text-shadow: 0 0 8px var(--accent-green);
+}
+
+.cart-btn {
+  border: 1px solid var(--accent-green);
+  padding: 0.5rem 1rem;
+  background: rgba(0, 255, 102, 0.1);
+}
+
+/* ==========================================================================
+   MAIN & VIEWS
+   ========================================================================== */
+main {
+  min-height: 80vh;
+  padding: 2rem 3rem;
+}
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  color: var(--accent-green);
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  border-left: 4px solid var(--accent-purple);
+  padding-left: 1rem;
+}
+
+/* ==========================================================================
+   CARROSSEL
+   ========================================================================== */
+.hero-banner {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.glitch-title {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  color: #fff;
+  text-shadow: 2px 2px var(--accent-purple), -2px -2px var(--accent-green);
+}
+
+.hero-sub {
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.carousel-container {
+  position: relative;
+  max-width: 1000px;
+  min-height: 380px;
+  margin: 0 auto 3rem auto;
+  border: 1px solid var(--accent-purple);
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(157, 0, 255, 0.2);
+  background: var(--panel-bg);
+}
+
+.carousel-slide {
+  display: none;
+  position: relative;
+  width: 100%;
+}
+
+.carousel-slide.active {
+  display: block;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  filter: grayscale(20%) contrast(110%);
+}
+
+.carousel-caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(8, 8, 12, 0.85);
+  color: var(--accent-green);
+  font-family: var(--font-heading);
+  padding: 1rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   GRID DE PRODUTOS
+   ========================================================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--panel-bg);
+  border: 1px solid #222;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-green);
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  filter: grayscale(20%);
+}
+
+.product-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  color: var(--accent-green);
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.cyber-btn {
+  background: transparent;
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  text-transform: uppercase;
+}
+
+.cyber-btn:hover {
+  background: var(--accent-green);
+  color: #000;
+  box-shadow: 0 0 10px var(--accent-green);
+}
+
+/* ==========================================================================
+   CARRINHO & CHECKOUT
+   ========================================================================== */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel-bg);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--accent-green);
+}
+
+.cart-summary {
+  background: var(--panel-bg);
+  padding: 1.5rem;
+  border: 1px solid var(--accent-purple);
+}
+
+.currency-rate {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #222;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+.price-row.highlight {
+  color: var(--accent-green);
+  font-size: 1.3rem;
+  border-top: 1px dashed #333;
+  padding-top: 1rem;
+}
+
+.checkout-form h4 {
+  font-family: var(--font-heading);
+  margin: 1.5rem 0 1rem 0;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.checkout-form input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  background: #000;
+  border: 1px solid #333;
+  color: #fff;
+  font-family: var(--font-body);
+}
+
+.checkout-form input:focus {
+  outline: none;
+  border-color: var(--accent-green);
+}
+
+/* ==========================================================================
+   TELA DE PERFIL & AUTENTICAÇÃO (LOGIN / INSCREVA-SE)
+   ========================================================================== */
+.auth-container {
+  max-width: 480px;
+  margin: 2rem auto;
+  background: var(--panel-bg);
+  border: 1px solid var(--accent-purple);
+  padding: 2rem;
+  box-shadow: 0 0 20px rgba(157, 0, 255, 0.15);
+}
+
+.auth-tabs {
+  display: flex;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #222;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 0.8rem;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.auth-tab-btn.active {
+  color: var(--accent-green);
+  border-bottom: 2px solid var(--accent-green);
+}
+
+.auth-form {
+  display: none;
+}
+
+.auth-form.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.auth-form h3 {
+  font-family: var(--font-heading);
+  color: var(--accent-green);
+  margin-bottom: 0.5rem;
+}
+
+.auth-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  background: #000;
+  border: 1px solid #333;
+  color: #fff;
+  font-family: var(--font-body);
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--accent-green);
+}
+
+.profile-card {
+  max-width: 500px;
+  margin: 2rem auto;
+  background: var(--panel-bg);
+  border: 2px solid var(--accent-green);
+  padding: 2.5rem;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0, 255, 102, 0.15);
+}
+
+.profile-avatar {
+  font-size: 3.5rem;
+  color: var(--accent-green);
+  margin-bottom: 1rem;
+}
+
+.user-status {
+  color: var(--accent-green);
+  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  margin: 1rem 0;
+}
+
+.logout-btn {
+  margin-top: 1.5rem;
+  border-color: #ff3366;
+  color: #ff3366;
+}
+
+.logout-btn:hover {
+  background: #ff3366;
+  color: #000;
+  box-shadow: 0 0 10px #ff3366;
+}
+
+/* ==========================================================================
+   MODAL EXIT INTENT
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--panel-bg);
+  border: 2px solid var(--accent-green);
+  padding: 2.5rem;
+  max-width: 450px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 30px rgba(0, 255, 102, 0.3);
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.highlight-code {
+  color: var(--accent-green);
+  font-weight: bold;
+  font-family: var(--font-heading);
+}
+
+/* ==========================================================================
+   CHATBOT WIDGET
+   ========================================================================== */
+.chatbot-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 500;
+}
+
+.chat-trigger {
+  background: var(--panel-bg);
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  padding: 0.8rem 1.2rem;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+}
+
+.chat-window {
+  display: none;
+  width: 300px;
+  height: 380px;
+  background: var(--panel-bg);
+  border: 1px solid var(--accent-purple);
+  flex-direction: column;
+  position: absolute;
+  bottom: 50px; right: 0;
+  box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.chat-header {
+  background: var(--accent-purple);
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+}
+
+.chat-header button {
+  background: none; border: none; color: #fff; cursor: pointer;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+
+.bot-msg {
+  background: #1a1a26;
+  border-left: 2px solid var(--accent-green);
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.user-msg {
+  background: #2a1a36;
+  border-right: 2px solid var(--accent-purple);
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  text-align: right;
+}
+
+.chat-input-area {
+  display: flex;
+  border-top: 1px solid #333;
+}
+
+.chat-input-area input {
+  flex: 1; border: none; padding: 0.5rem; background: #000; color: #fff;
+}
+
+.chat-input-area button {
+  background: var(--accent-green); border: none; padding: 0.5rem 1rem; cursor: pointer;
+}
+
+/* ==========================================================================
+   FOOTER & REDES SOCIAIS
+   ========================================================================== */
+.cyber-footer {
+  border-top: 1px solid #222;
+  padding: 2rem 3rem;
+  text-align: center;
+  background: #050508;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.social-links a {
+  color: var(--accent-green);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a i {
+  font-size: 1.2rem;
+}
+
+.social-links a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px var(--accent-green);
+  transform: translateY(-2px);
+}
+
+.copyright strong {
+  color: var(--accent-green);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .cyber-header { flex-direction: column; gap: 1rem; padding: 1rem; }
+  .cart-layout { grid-template-columns: 1fr; }
+  main { padding: 1rem; }
+  .social-links { flex-direction: column; gap: 1rem; }
+}
